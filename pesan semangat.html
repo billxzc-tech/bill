@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Buk Lelan ✨</title>
+    <style>
+        /* GAYA DASAR & TEMA MALAM DREAMY */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Background gradien malam yang bergerak perlahan */
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0f0c29);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* EFEK BINTANG (CSS MURNI) */
+        .stars {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background: transparent url('https://cdn.pixabay.com/photo/2016/01/27/15/25/space-1164579_960_720.png') repeat;
+            opacity: 0.3;
+            animation: moveStars 50s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 500px; }
+        }
+
+        /* HALAMAN DEPAN (TOMBOL MULAI) */
+        #halaman-awal {
+            position: absolute;
+            z-index: 20;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 1s ease;
+        }
+
+        .btn-glowing {
+            background: transparent;
+            color: #d1d8e0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+            50% { box-shadow: 0 0 25px rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.6); }
+            100% { box-shadow: 0 0 10px rgba(255,255,255,0.1); }
+        }
+
+        /* KOTAK PESAN KACA (GLASSMORPHISM) */
+        #halaman-pesan {
+            position: relative;
+            z-index: 10;
+            display: none; /* Disembunyikan di awal */
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* EFEK TEKS MUNCUL PERLAHAN */
+        .baris-teks {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #f1f2f6;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            opacity: 0; /* Teks tak terlihat di awal */
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .baris-teks.muncul {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highlight {
+            color: #ff9ff3; /* Warna aksen pink lembut */
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <audio id="bgm" loop>
+        <source src="say yes to heaven.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="halaman-awal" onclick="mulaiPerjalanan()">
+        <div class="btn-glowing">Ketuk untuk membuka ✨</div>
+    </div>
+
+    <div id="halaman-pesan">
+        <div class="baris-teks" id="baris1">
+            Halo, <span class="highlight">Buk Lelan</span>... 👋
+        </div>
+        <div class="baris-teks" id="baris2">
+            Apapun yang sedang ibuk hadapi hari ini, ingatlah satu hal:
+        </div>
+        <div class="baris-teks" id="baris3">
+            Ibuk jauh lebih <span class="highlight">kuat</span> dan hebat dari yang ibuk kira.
+        </div>
+        <div class="baris-teks" id="baris4">
+            Kalau capek, wajar kok. Istirahat sejenak nggak apa-apa. Nggak semua hal harus selesai hari ini.
+        </div>
+        <div class="baris-teks" id="baris5">
+            Tapi janji ya, jangan pernah menyerah. Terus semangat karena ada hal-hal baik yang menunggu ibuk di depan dan jangan lupa makan biar ada tai nya. 🌟
+        </div>
+        <div class="baris-teks" id="baris6" style="margin-top: 30px; font-size: 0.9rem; color: #a4b0be;">
+            — Pesan dari nabbil buat ibuk 😊
+        </div>
+    </div>
+
+    <script>
+        function mulaiPerjalanan() {
+            // 1. Putar lagu
+            let lagu = document.getElementById("bgm");
+            lagu.play();
+
+            // 2. Sembunyikan halaman awal
+            let halamanAwal = document.getElementById("halaman-awal");
+            halamanAwal.style.opacity = "0";
+            
+            setTimeout(() => {
+                halamanAwal.style.display = "none";
+                document.getElementById("halaman-pesan").style.display = "block";
+                
+                // 3. Munculkan teks satu per satu dengan jeda yang cocok dengan lagu lambat
+                munculkanTeks(1, 6, 1500); // Mulai dari baris 1 s/d 6, jeda 1.5 detik
+            }, 1000); // Tunggu animasi pudar selesai
+        }
+
+        function munculkanTeks(mulai, akhir, jeda) {
+            let i = mulai;
+            let interval = setInterval(() => {
+                if (i <= akhir) {
+                    let elemen = document.getElementById("baris" + i);
+                    if(elemen) elemen.classList.add("muncul");
+                    i++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, jeda);
+        }
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemutar Lagu Google Drive</title>
+    <style>
+        /* Desain pemutar musik estetik minimalis */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .music-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin: 5px 0;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin: 0 0 20px;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musik dari YouTube</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #121212;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        #halaman-awal {
+            z-index: 10;
+            transition: opacity 1s;
+        }
+
+        .btn-mulai {
+            background-color: #ff0000;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        #halaman-pesan {
+            display: none;
+            font-size: 1.5rem;
+            color: #ff9ff3;
+        }
+
+        /* Menyembunyikan pemutar YouTube agar tidak terlihat di layar */
+        #youtube-audio {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: none;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+
+
+
